@@ -9,12 +9,6 @@ const bundleCss = fs.readFileSync("public/bundle.css","utf8");
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script is:inline>
-  /* Hold the hero artwork back until the display fonts are in, so the font swap can't shift it (CLS) */
-  (function(d){ var h=d.documentElement; h.classList.add('fl'); function done(){ h.classList.remove('fl'); }
-    try { Promise.all([d.fonts.load('500 1em "Creato Display"'), d.fonts.load('400 1em "Creato Display"'), d.fonts.load('700 1em "Creato Display"'), d.fonts.load('italic 500 1em "Newsreader"')]).then(done, done); } catch(e){ done(); }
-    setTimeout(done, 2500); })(document);
-</script>
 <!-- Consent Mode v2 defaults: nothing that sets cookies runs until the visitor accepts -->
 <script is:inline>
   window.dataLayer = window.dataLayer || [];
@@ -47,6 +41,12 @@ const bundleCss = fs.readFileSync("public/bundle.css","utf8");
 <link rel="preload" as="image" href="/img/me/portrait-cutout-520.webp" imagesrcset="/img/me/portrait-cutout-400.webp 400w, /img/me/portrait-cutout-520.webp 520w, /img/me/portrait-cutout-660.webp 660w" imagesizes="(max-width: 720px) 370px, 520px" fetchpriority="high">
 <style is:inline set:html={tokensCss}></style>
 <style is:inline set:html={bundleCss}></style>
+<script is:inline>
+  /* Hold the hero artwork back until the display fonts are in, so the font swap can't shift it (CLS) */
+  (function(d){ var h=d.documentElement; h.classList.add('fl'); function done(){ h.classList.remove('fl'); }
+    try { Promise.all([d.fonts.load('500 1em "Creato Display"'), d.fonts.load('400 1em "Creato Display"'), d.fonts.load('700 1em "Creato Display"'), d.fonts.load('italic 500 1em "Newsreader"')]).then(done, done); } catch(e){ done(); }
+    setTimeout(done, 2500); })(document);
+</script>
 <style is:inline>
 /* VOICE   operator's proof: outcomes and numbers first, calm and confident
    IDEA    a case file: each card opens a dossier (problem, solution, results, screenshots)
