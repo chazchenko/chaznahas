@@ -364,6 +364,14 @@ html{scroll-padding-top:96px}
 .bk-alt a{color:var(--brand-blush);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.bk{padding:96px 16px 48px}.bk-head{grid-template-columns:minmax(0,1fr)}.bk-ph{padding:22px}}
 
+/* ---------- Back to top ---------- */
+.cn-totop{position:fixed;right:24px;bottom:24px;z-index:150;width:46px;height:46px;display:grid;place-items:center;padding:0;background:var(--brand-coral);color:var(--brand-plum);border:1.5px solid var(--brand-plum);box-shadow:3px 3px 0 var(--brand-plum);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,box-shadow .12s}
+.cn-totop.is-on{opacity:1;visibility:visible;transform:none}
+.cn-totop:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--brand-plum)}
+.cn-totop:focus-visible{outline:2px solid var(--brand-blush);outline-offset:3px}
+.cn-totop svg{width:20px;height:20px}
+@media (max-width:720px){.cn-totop{right:16px;bottom:16px;width:44px;height:44px}.cn-cookie:not([hidden]) ~ .cn-totop{display:none}}
+@media (prefers-reduced-motion:reduce){.cn-totop{transition:none}}
 /* ---------- Cookie consent ---------- */
 .cn-cookie{position:fixed;left:24px;bottom:24px;z-index:200;max-width:400px;padding:22px 22px 20px;background:var(--brand-plum);color:var(--brand-blush);border:1px solid rgba(255,246,248,.18);box-shadow:5px 5px 0 var(--brand-coral);font-size:14px;line-height:1.55}
 .cn-cookie[hidden]{display:none}
@@ -595,6 +603,16 @@ html{scroll-padding-top:96px}
 })();
 </script>
 
+<button type="button" class="cn-totop" id="cn-totop" aria-label="Back to top" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script is:inline>
+(function(){
+  var b=document.getElementById('cn-totop'), on=false, tick=false;
+  function upd(){ tick=false; var v=scrollY>innerHeight*0.9; if(v!==on){ on=v; b.classList.toggle('is-on',v); b.tabIndex=v?0:-1; } }
+  addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  addEventListener('resize',upd,{passive:true}); upd();
+  b.addEventListener('click',function(){ var rm=matchMedia('(prefers-reduced-motion: reduce)').matches; scrollTo({top:0,behavior:rm?'auto':'smooth'}); });
+})();
+</script>
 <div id="lb" class="lb hidden" role="dialog" aria-modal="true" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><div><img alt=""><p></p></div></div>
 
 <script is:inline>
