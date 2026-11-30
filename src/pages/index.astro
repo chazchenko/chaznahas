@@ -6,6 +6,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode v2 defaults: nothing that sets cookies runs until the visitor accepts -->
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage:'denied', analytics_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', functionality_storage:'granted', security_storage:'granted', wait_for_update:500});
+  try { var c = localStorage.getItem('cn_consent'); if (c === 'granted') { gtag('consent', 'update', {ad_storage:'granted', analytics_storage:'granted', ad_user_data:'granted', ad_personalization:'granted'}); } } catch (e) {}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+<!-- Google Tag Manager -->
+<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-M25DSPQP"></script>
+<!-- Plausible (cookieless, runs without consent) -->
+<script is:inline defer data-domain="chaznahas.com" src="https://plausible.mplifed.com/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js"></script>
+<script is:inline>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
 <title>Chaz Nahas — Growth Marketing Strategist</title>
 <meta name="description" content="Full-funnel growth strategist for subscription, lead-gen and B2B brands. Paid acquisition, conversion and AI automation, with case studies and results.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -329,13 +343,25 @@ html{scroll-padding-top:96px}
 .bk-alt{margin:18px 0 0;font-size:14px;color:rgba(255,246,248,.75)}
 .bk-alt a{color:var(--brand-blush);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.bk{padding:96px 16px 48px}.bk-head{grid-template-columns:minmax(0,1fr)}.bk-ph{padding:22px}}
+
+/* ---------- Cookie consent ---------- */
+.cn-cookie{position:fixed;left:24px;bottom:24px;z-index:200;max-width:400px;padding:22px 22px 20px;background:var(--brand-plum);color:var(--brand-blush);border:1px solid rgba(255,246,248,.18);box-shadow:5px 5px 0 var(--brand-coral);font-size:14px;line-height:1.55}
+.cn-cookie[hidden]{display:none}
+.cn-cookie b{display:block;margin-bottom:6px;font-size:17px;font-weight:500;letter-spacing:-.02em}
+.cn-cookie p{margin:0 0 16px;color:rgba(255,246,248,.82)}
+.cn-cookie-actions{display:flex;gap:10px}
+.cn-cookie-actions .cn-btn{flex:1;justify-content:center}
+.cn-cookie-actions .cn-btn-outline{--btn-edge:var(--brand-blush);color:var(--brand-blush);border-color:rgba(255,246,248,.6);background:transparent}
+.cn-cookie-link{margin-left:16px;padding:0;background:none;border:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:720px){.cn-cookie{left:12px;right:12px;bottom:12px;max-width:none}}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M25DSPQP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="cn-nav pf-nav">
       <a class="cn-nav-mark" href="#top">Chaz <em>Nahas</em></a>
       <ul class="cn-nav-links"><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#stack">Stack</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
-      <div class="cn-nav-actions"><a class="cn-btn cn-btn-primary cn-btn-sm" href="#book">Book a strategy call</a></div>
+      <div class="cn-nav-actions"><a class="plausible-event-name=Book+Call+Click plausible-event-location=nav cn-btn cn-btn-primary cn-btn-sm" href="#book">Book a strategy call</a></div>
 </nav>
 
 <!-- ============ GRID VIEW ============ -->
@@ -347,7 +373,7 @@ html{scroll-padding-top:96px}
       <span class="cn-hero-badge"><i></i>16+ years · Full-stack growth guy</span>
       <h1 class="cn-hero-title pf-h1">I help ambitious brands turn ad spend into <span class="cn-accent cn-gk cn-gk-coral">predictable revenue</span> <span class="pf-h1-tail">with paid media, CRO and AI automation.</span></h1>
       <p class="cn-hero-sub">For subscription, lead-gen and B2B brands. I've built growth engines across 14 markets and contributed to £50M+ in revenue.</p>
-      <div class="cn-hero-ctas"><a class="cn-btn cn-btn-primary cn-btn-lg" href="#book">Book a strategy call →</a><a class="cn-hero-link" href="#work">See the results</a></div>
+      <div class="cn-hero-ctas"><a class="plausible-event-name=Book+Call+Click plausible-event-location=hero cn-btn cn-btn-primary cn-btn-lg" href="#book">Book a strategy call →</a><a class="cn-hero-link" href="#work">See the results</a></div>
       <ul class="pf-proof">
         <li><b>£50M+</b> revenue contributed</li>
         <li><b>£10.1M</b> B2B pipeline built</li>
@@ -389,7 +415,7 @@ html{scroll-padding-top:96px}
           <div class="cn-svc-item"><b>AI automation</b><em>Three agents running 24/7 inside your CRM.</em><ul><li>AI sales agent</li><li>AI nurturing</li><li>AI reactivation</li></ul></div>
         </div>
       </div>
-      <div class="cn-svc-cta"><p>Need one stage, or the whole system? Let's find your biggest leak first.</p><a class="cn-btn cn-btn-primary cn-btn-lg" href="#book">Book a strategy call →</a></div>
+      <div class="cn-svc-cta"><p>Need one stage, or the whole system? Let's find your biggest leak first.</p><a class="plausible-event-name=Book+Call+Click plausible-event-location=services cn-btn cn-btn-primary cn-btn-lg" href="#book">Book a strategy call →</a></div>
     </div>
   </section>
 
@@ -404,7 +430,7 @@ html{scroll-padding-top:96px}
       </div>
       <div class="pf-about-side">
         <ul class="pf-facts"><li><b>Based in</b>Dubai · working worldwide</li><li><b>Worked with</b>Traininpink, Sunswap, OnlyFans, VivaStreet, Investors.club</li><li><b>Outside work</b>AI, electronic music, travel and fitness</li><li><b>Find me on</b><span class="pf-socials"><a href="https://linkedin.com/in/chaznahas" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/ChazNahas" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/chaz_marketing" target="_blank" rel="noopener">Instagram</a></span></li></ul>
-        <div class="pf-about-cta"><a class="cn-btn cn-btn-primary" href="#book">Book a strategy call →</a><a class="cn-hero-link" href="#experience">See my experience</a></div>
+        <div class="pf-about-cta"><a class="plausible-event-name=Book+Call+Click plausible-event-location=about cn-btn cn-btn-primary" href="#book">Book a strategy call →</a><a class="cn-hero-link" href="#experience">See my experience</a></div>
       </div>
     </div>
   </section>
@@ -518,8 +544,36 @@ html{scroll-padding-top:96px}
     <nav class="cn-sitefooter-col" aria-label="Services"><h3>Services</h3><ul><li>Lead generation</li><li>Paid social</li><li>Paid search</li><li>Website development</li><li>Landing pages &amp; funnels</li><li>CRO</li><li>AI automation</li></ul></nav>
     <div class="cn-sitefooter-col"><h3>Contact</h3><ul><li>chaz.nahas@gmail.com</li><li>Dubai · working worldwide</li></ul></div>
   </div>
-  <div class="cn-sitefooter-legal"><span>© 2026 Chaz Nahas. All rights reserved.</span></div>
+  <div class="cn-sitefooter-legal"><span>© 2026 Chaz Nahas. All rights reserved.</span><button type="button" class="cn-cookie-link" data-cookie-settings>Cookie settings</button></div>
 </footer>
+
+<div class="cn-cookie" id="cn-cookie" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <b>Cookies?</b>
+  <p>I'd like to use cookies to measure ads and site performance. They only load if you accept. Basic visit stats are cookie-free either way.</p>
+  <div class="cn-cookie-actions"><button type="button" class="cn-btn cn-btn-outline cn-btn-sm" data-consent="denied">Reject</button><button type="button" class="cn-btn cn-btn-primary cn-btn-sm" data-consent="granted">Accept</button></div>
+</div>
+<script is:inline>
+(function(){
+  var box = document.getElementById('cn-cookie');
+  var stored = null; try { stored = localStorage.getItem('cn_consent'); } catch (e) {}
+  if (!stored) box.hidden = false;
+  function setConsent(v){
+    var g = v === 'granted' ? 'granted' : 'denied';
+    gtag('consent', 'update', {ad_storage:g, analytics_storage:g, ad_user_data:g, ad_personalization:g});
+    dataLayer.push({event:'consent_update', consent_status:g});
+    try { localStorage.setItem('cn_consent', g); } catch (e) {}
+    box.hidden = true;
+  }
+  box.addEventListener('click', function(e){ var b = e.target.closest('[data-consent]'); if (b) setConsent(b.getAttribute('data-consent')); });
+  document.addEventListener('click', function(e){
+    if (e.target.closest('[data-cookie-settings]')) { box.hidden = false; return; }
+    var cta = e.target.closest('a[href="#book"].cn-btn');
+    if (cta) { var m = cta.className.match(/plausible-event-location=(\w+)/); dataLayer.push({event:'book_call_click', cta_location: m ? m[1] : 'other'}); }
+  });
+  // Hash routes (case files, sections) as virtual pageviews for GTM; Plausible's hash script tracks these itself
+  window.addEventListener('hashchange', function(){ dataLayer.push({event:'virtual_pageview', page_path: location.pathname + location.hash, page_title: document.title}); });
+})();
+</script>
 
 <div id="lb" class="lb hidden" role="dialog" aria-modal="true" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><div><img alt=""><p></p></div></div>
 
@@ -1004,6 +1058,7 @@ renderGrid(); route(); navState();
     config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"},
     calLink: "chaz-nahas/30min",
   });
+  Cal.ns["30min"]("on", {action: "bookingSuccessfulV2", callback: function(){ try { plausible('Booking Confirmed'); } catch (e) {} window.dataLayer = window.dataLayer || []; dataLayer.push({event: 'booking_confirmed', booking_type: '30min_strategy_call'}); }});
   Cal.ns["30min"]("ui", {"theme":"light","hideEventTypeDetails":false,"layout":"month_view"});
 </script>
 </body>
