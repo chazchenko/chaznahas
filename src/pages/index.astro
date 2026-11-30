@@ -1,4 +1,7 @@
 ---
+import fs from "node:fs";
+const tokensCss = fs.readFileSync("public/tokens.css","utf8");
+const bundleCss = fs.readFileSync("public/bundle.css","utf8");
 // Chaz Nahas personal website. Content lives in this page: the WORK, PROJECTS and STACK arrays in the main script.
 ---
 <!DOCTYPE html>
@@ -16,7 +19,11 @@
   dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 </script>
 <!-- Google Tag Manager -->
-<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-M25DSPQP"></script>
+<script is:inline>
+  (function(){ var done=false; function load(){ if(done) return; done=true; var j=document.createElement('script'); j.async=true; j.src='https://www.googletagmanager.com/gtm.js?id=GTM-M25DSPQP'; document.head.appendChild(j); }
+    ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){ addEventListener(e, load, {once:true, passive:true}); });
+    addEventListener('load', function(){ setTimeout(load, 3500); }); })();
+</script>
 <!-- Plausible (cookieless, runs without consent) -->
 <script is:inline defer data-domain="chaznahas.com" src="https://plausible.mplifed.com/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js"></script>
 <script is:inline>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
@@ -25,9 +32,14 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Chaz Nahas — Growth Marketing Strategist">
 <meta property="og:description" content="I help ambitious brands turn ad spend into predictable revenue with paid media, CRO and AI automation.">
-<meta property="og:image" content="/img/me/portrait-cutout.png">
-<link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/bundle.css">
+<meta property="og:image" content="https://chaznahas.com/img/me/portrait-cutout.png">
+<link rel="preconnect" href="https://plausible.mplifed.com">
+<link rel="preload" href="/fonts/CreatoDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/CreatoDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/img/me/portrait-cutout-520.webp" imagesrcset="/img/me/portrait-cutout-400.webp 400w, /img/me/portrait-cutout-520.webp 520w, /img/me/portrait-cutout-660.webp 660w" imagesizes="(max-width: 720px) 370px, 520px" fetchpriority="high">
+<style is:inline set:html={tokensCss}></style>
+<style is:inline set:html={bundleCss}></style>
 <style is:inline>
 /* VOICE   operator's proof: outcomes and numbers first, calm and confident
    IDEA    a case file: each card opens a dossier (problem, solution, results, screenshots)
@@ -61,7 +73,7 @@ html{scroll-padding-top:96px}
 .pf-ring{position:absolute;left:6%;top:8%;width:88%;aspect-ratio:1;border-radius:50%;border:16px solid var(--brand-coral);box-shadow:0 0 60px rgba(255,79,109,.35),inset 0 0 40px rgba(255,79,109,.2)}
 .pf-portrait{position:absolute;left:0;bottom:0;width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(26,8,18,.5))}
 .pf-offduty{position:absolute;right:-12px;bottom:14%;width:34%;margin:0;padding:8px 8px 6px;background:var(--brand-blush);color:var(--brand-plum);box-shadow:4px 4px 0 var(--brand-coral);transform:rotate(4deg)}
-.pf-offduty img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pf-offduty img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .pf-offduty figcaption{margin-top:6px;font-size:12px;text-align:center}
 .pf-about .cn-work-tagline{color:var(--brand-blush)}
 .pf-about .cn-work-title{color:var(--brand-blush);font-size:clamp(38px,4.6vw,56px)}
@@ -290,7 +302,7 @@ html{scroll-padding-top:96px}
 .pj-thumb{display:block;padding:0;border-radius:0!important;border:1px solid var(--brand-plum);background:#fff;box-shadow:4px 4px 0 var(--brand-plum);cursor:zoom-in;overflow:hidden;transition:transform .12s,box-shadow .12s}
 .pj-thumb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--brand-plum)}
 .pj-thumb:focus-visible{outline:2px solid var(--brand-plum);outline-offset:3px}
-.pj-thumb img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:top}
+.pj-thumb img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top}
 .pj-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .pj-title{margin:0;font-size:22px;font-weight:500;letter-spacing:-.02em;color:var(--brand-plum)}
 .pj-desc{margin:8px 0 0;max-width:62ch;font-size:15px;line-height:1.6;color:var(--ink-muted)}
@@ -383,8 +395,8 @@ html{scroll-padding-top:96px}
         </div>
         <div class="hb-art" aria-hidden="false">
           <span class="hb-ring" aria-hidden="true"></span>
-          <img class="hb-portrait" src="/img/me/portrait-cutout.png" alt="Chaz Nahas" width="660" height="720">
-          <figure class="pf-offduty hb-polaroid"><img src="/img/me/off-duty.jpg" alt="Chaz holding a puppy"><figcaption>Off the clock</figcaption></figure>
+          <img class="hb-portrait" src="/img/me/portrait-cutout-520.webp" srcset="/img/me/portrait-cutout-400.webp 400w, /img/me/portrait-cutout-520.webp 520w, /img/me/portrait-cutout-660.webp 660w" sizes="(max-width: 720px) 370px, 520px" alt="Chaz Nahas" width="660" height="720" fetchpriority="high" decoding="async">
+          <figure class="pf-offduty hb-polaroid"><img src="/img/me/off-duty-240.webp" alt="Chaz holding a puppy" width="240" height="298" loading="lazy" decoding="async"><figcaption>Off the clock</figcaption></figure>
         </div>
       </div>
     </div>
@@ -529,7 +541,7 @@ html{scroll-padding-top:96px}
   <section class="bk" id="book">
     <div class="bk-in">
       <div class="bk-head">
-        <div class="pf-band-who"><img class="pf-avatar" src="/img/me/avatar.jpg" alt="Chaz Nahas" width="52" height="52"><h2>Want results like <span class="cn-accent cn-gk cn-gk-coral">these?</span></h2></div>
+        <div class="pf-band-who"><img class="pf-avatar" src="/img/me/avatar-104.webp" alt="Chaz Nahas" width="52" height="52" loading="lazy" decoding="async"><h2>Want results like <span class="cn-accent cn-gk cn-gk-coral">these?</span></h2></div>
         <p class="bk-sub">Book a free 30-minute strategy call. We'll look at where your growth is leaking and what I'd fix first. No pitch deck, no obligation.</p>
       </div>
       <div class="bk-cal">
@@ -927,7 +939,7 @@ function renderView(w){
   const steps = w.solution?.steps ? `<ol class="cf-steps">${w.solution.steps.map(s=>`<li><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></li>`).join("")}</ol>` : "";
   const funnel = w.funnel ? `<div class="cf-funnel${w.funnel.length===6?" six":""}">${w.funnel.map(f=>`<div class="cf-stage"><small>${esc(f.s)}</small><strong>${esc(f.t)}</strong><p>${esc(f.d)}</p>${f.n?`<span class="num">${esc(f.n)}</span>`:""}</div>`).join("")}</div>` : "";
   const gal = (w.gallery||[]).length ? `<section class="cf-band${isCase?" white":""}"><div class="wrap">
-      <div class="cf-gal-head"><h2>${w.type==="portfolio"?"The":"Inside the"} <span class="cn-accent cn-gk cn-gk-ink">build.</span></h2>${w.gallery.length>1?`<div class="cf-gal-nav"><button type="button" data-dir="-1" aria-label="Previous screenshot">←</button><button type="button" data-dir="1" aria-label="Next screenshot">→</button></div>`:""}</div>
+      <div class="cf-gal-head"><h2>${w.type==="portfolio"?"The":"Inside the"} <span class="cn-accent cn-gk cn-gk-ink">build.</span></h2>${w.gallery.length>1?`<div class="cf-gal-nav"><button type="button" data-dir="-1" aria-label="Previous screenshot" width="720" height="360" loading="lazy" decoding="async">←</button><button type="button" data-dir="1" aria-label="Next screenshot">→</button></div>`:""}</div>
       <div class="cf-gallery" tabindex="0" aria-label="Screenshots">${w.gallery.map(shot).join("")}</div>
       ${w.liveUrl?`<p style="margin:8px 0 0"><a class="cn-btn cn-btn-outline" href="${esc(w.liveUrl)}" target="_blank" rel="noopener">Visit the live page →</a></p>`:""}</div></section>` : "";
 
@@ -1004,15 +1016,15 @@ addEventListener("scroll", navState, {passive:true}); addEventListener("resize",
 /* RECENT PROJECTS — one object per row */
 const PROJECTS = [
   { title:"Dental event meet-up for a Turkish clinic", deliverable:"Landing page", tags:["Lead generation","Events"], year:"Nov 2026",
-    img:"/img/projects/dttuna-event.jpg", thumb:"/img/projects/dttuna-event-thumb.jpg",
+    img:"/img/projects/dttuna-event.jpg", thumb:"/img/projects/dttuna-event-thumb.webp",
     desc:"Event landing page for a free consultation weekend in Barbican, London, where UK patients meet an Istanbul clinic's dentist face to face and leave with a treatment plan, a quote and a £250 voucher. Built to turn Meta ad traffic into booked appointments, with Google review proof, clear event details, transparent pricing terms and one repeated call to action.",
     url:"https://event.dentalclinicabroad.com/dttuna-nov26", urlLabel:"View live page" },
   { title:"DJingPro.com", deliverable:"Affiliate content site", tags:["SEO","AEO","Website rebuild"], year:"In progress",
-    img:"/img/projects/djingpro.jpg", thumb:"/img/projects/djingpro-thumb.jpg",
+    img:"/img/projects/djingpro.jpg", thumb:"/img/projects/djingpro-thumb.webp",
     desc:"A DJ gear review and affiliate content site I acquired a few years ago and run myself, which keeps my SEO and AEO skills sharp. After a period of dormancy and a series of Google algorithm updates, its traffic declined, so I'm rebuilding it: a new site, and buying guides, reviews and comparisons upgraded for today's search and AI answer engines.",
     url:"https://djingpro.vercel.app/", urlLabel:"View the rebuild" },
   { title:"IDThisMix.com", deliverable:"SaaS app", tags:["Built with Claude Code","AI","Organic growth"], year:"Launched June 2026",
-    img:"/img/projects/idthismix.jpg", thumb:"/img/projects/idthismix-thumb.jpg",
+    img:"/img/projects/idthismix.jpg", thumb:"/img/projects/idthismix-thumb.webp",
     desc:"An app I built with Claude Code that scans an entire DJ set from a YouTube, SoundCloud or Mixcloud link and reveals the full timestamped tracklist, so DJs can find the music their favourite artists play. Since launching in June 2026 it has grown on organic traffic alone to 500+ sign-ups and its first revenue.",
     url:"https://idthismix.com", urlLabel:"Try the app" }
 ];
@@ -1047,8 +1059,12 @@ renderGrid(); route(); navState();
 }
 </script>
 
-<!-- Cal inline embed -->
+<!-- Cal inline embed: loaded on demand so ~2 MB of Cal.com code doesn't slow the first paint -->
 <script is:inline type="text/javascript">
+(function(){
+  var started=false;
+  function startCal(){
+    if(started) return; started=true;
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", "30min", {origin:"https://app.cal.com"});
   Cal.config = Cal.config || {};
@@ -1060,6 +1076,12 @@ renderGrid(); route(); navState();
   });
   Cal.ns["30min"]("on", {action: "bookingSuccessfulV2", callback: function(){ try { plausible('Booking Confirmed'); } catch (e) {} window.dataLayer = window.dataLayer || []; dataLayer.push({event: 'booking_confirmed', booking_type: '30min_strategy_call'}); }});
   Cal.ns["30min"]("ui", {"theme":"light","hideEventTypeDetails":false,"layout":"month_view"});
+  }
+  var el=document.getElementById('book');
+  if('IntersectionObserver' in window && el){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting})){ io.disconnect(); startCal(); } },{rootMargin:'1200px 0px'}); io.observe(el); } else { startCal(); }
+  document.addEventListener('click',function(e){ if(e.target.closest('a[href="#book"]')) startCal(); });
+  if(location.hash==='#book') startCal();
+})();
 </script>
 </body>
 </html>
