@@ -319,6 +319,8 @@ html{scroll-padding-top:96px}
 .bk-sub{margin:0;font-size:16px;line-height:1.55;color:rgba(255,246,248,.85)}
 .bk-cal{position:relative;background:#fff;border:1px solid var(--brand-blush);box-shadow:5px 5px 0 var(--brand-coral);overflow:hidden}
 .bk-cal #my-cal-inline-30min{min-height:0}
+.bk-cal #my-cal-inline-30min:has(iframe){padding:28px 28px 8px}
+@media (max-width:720px){.bk-cal #my-cal-inline-30min:has(iframe){padding:16px 12px 4px}}
 .bk-ph{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 32px;color:var(--brand-plum)}
 .bk-ph b{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em}
 .bk-ph span{display:block;margin-top:4px;font-size:14px;color:var(--ink-muted)}
