@@ -1,0 +1,226 @@
+/* Chaz Nahas — generated from tokens.json (theme 23: sunset, plum, blush, coral) */
+:root, [data-theme="light"] {
+  --brand-coral: #ff4f6d;
+  --star-gold: #f5b301;
+  --brand-plum: #2a0f1f;
+  --brand-blush: #fff6f8;
+  --coral-glow: #ffb36b;
+  --coral-deep: #e0245e;
+  --plum-deep: #1a0812;
+  --plum-mid: #5a1a3a;
+  --sunset-orange: #e85d04;
+  --sunset-red: #ef4a4a;
+  --sunset-pink: #e0267a;
+  --watermark: rgba(42, 15, 31, 0.08);
+  --surface: var(--brand-blush);
+  --surface-raised: #ffffff;
+  --ink: var(--brand-plum);
+  --ink-muted: #6a4a58;
+  --accent-text: #c2185b;
+  --on-coral: var(--brand-plum);
+  --on-plum: var(--brand-blush);
+  --inverse: var(--brand-plum);
+  --line: #f2d6df;
+  --line-strong: #c0889c;
+  --focus-ring: var(--brand-plum);
+  --shadow-card: 0 8px 24px rgba(42, 15, 31, 0.10);
+  --shadow-offset: 4px 4px 0 0 #2a0f1f;
+  --shadow-offset-hover: 6px 6px 0 0 #2a0f1f;
+}
+[data-theme="dark"] {
+  --brand-coral: #ff4f6d;
+  --star-gold: #f5b301;
+  --brand-plum: #2a0f1f;
+  --brand-blush: #fff6f8;
+  --coral-glow: #ffb36b;
+  --coral-deep: #e0245e;
+  --plum-deep: #1a0812;
+  --plum-mid: #5a1a3a;
+  --sunset-orange: #e85d04;
+  --sunset-red: #ef4a4a;
+  --sunset-pink: #e0267a;
+  --watermark: rgba(255, 79, 109, 0.12);
+  --surface: var(--brand-plum);
+  --surface-raised: #3a1430;
+  --ink: var(--brand-blush);
+  --ink-muted: #e6c2cf;
+  --accent-text: var(--brand-coral);
+  --on-coral: var(--brand-plum);
+  --on-plum: var(--brand-blush);
+  --inverse: #fff6f8;
+  --line: #4a1a3a;
+  --line-strong: #9a5a78;
+  --focus-ring: var(--brand-coral);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-offset: 4px 4px 0 0 #fff6f8;
+  --shadow-offset-hover: 6px 6px 0 0 #fff6f8;
+}
+:root {
+  --space-1: 4px; /* Icon-to-text gaps. */
+  --space-2: 8px; /* Pill padding, tight stacks. */
+  --space-3: 12px; /* Gap between pills and buttons. */
+  --space-4: 16px; /* Card padding (small), kicker-to-headline. */
+  --space-6: 24px; /* Card padding, grid gutters. */
+  --space-8: 32px; /* Banner inner padding. */
+  --space-12: 48px; /* Poster padding, section gaps. */
+  --space-16: 64px; /* Large section gaps. */
+  --radius-sm: 6px; /* Label blocks, small chips. */
+  --radius-md: 12px; /* Browser/mockup frames, inputs. */
+  --radius-lg: 20px; /* Featured cards, image tiles. */
+  --radius-pill: 999px; /* Buttons, tags, pills. */
+  --grad-sunset: linear-gradient(135deg, #e85d04 0%, #ef4a4a 50%, #e0267a 100%);
+  --grad-coral: linear-gradient(100deg, #ffb36b 0%, #ff4f6d 45%, #e0245e 100%);
+  --grad-spark: linear-gradient(95deg, #ff9a1a 0%, #ff4f6d 50%, #c2185b 100%);
+  --grad-ink: linear-gradient(100deg, #2a0f1f 0%, #8a1a40 55%, #c2185b 100%);
+  --grad-fade: linear-gradient(90deg, #fff6f8 0%, rgba(255, 246, 248, 0.15) 100%);
+  --grad-dusk: linear-gradient(180deg, #1a0812 0%, #2a0f1f 55%, #5a1a3a 85%, #8a1a40 100%);
+  --font-display: "Creato Display", "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "Newsreader", Georgia, serif;
+  --text-display-mega: 500 160px/0.85 var(--font-display); /* Hero word set lowercase and very large, like the reference's 'linkedin branding'. A gradient fill or an edge crop works well. Use one per layout. */
+  --text-display-xl: 500 72px/0.95 var(--font-display); /* Poster and banner headlines in Medium weight with tight tracking. One per layout. */
+  --text-display-l: 500 48px/1 var(--font-display); /* Section headlines, featured tiles. */
+  --text-title: 700 28px/32px var(--font-display); /* Block titles (the colour-sheet heading). */
+  --text-watermark: 900 240px/0.8 var(--font-display); /* Giant outlined word behind a layout: transparent fill with a 1.5px stroke in the watermark colour. Always crop it at the edge. */
+  --text-accent-xl: italic 400 84px/0.95 var(--font-accent); /* The one emphasised word in a display-xl headline. It's set about 15% larger than the line around it, in italic, and usually gradient-masked. Uses Newsreader Italic, the free stand-in for Fulmar Italic. */
+  --text-accent-l: italic 400 56px/1 var(--font-accent); /* The emphasised word in a display-l headline, usually gradient-masked. Uses Newsreader Italic, the free stand-in for Fulmar Italic. */
+  --text-subtitle: 500 20px/26px var(--font-display); /* The line under a headline. */
+  --text-body: 400 16px/24px var(--font-display); /* Running text. */
+  --text-small: 400 13px/18px var(--font-display); /* Captions, specs, metadata. */
+  --text-kicker: 600 12px/16px var(--font-display); /* The short line above a headline, led by the play triangle. */
+  --text-label: 800 22px/28px var(--font-display); /* Uppercase label blocks (BEFORE / AFTER). */
+}
+.display-mega {
+  font-family: var(--font-display);
+  font-size: 160px;
+  line-height: 0.85;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.display-l {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.watermark {
+  font-family: var(--font-display);
+  font-size: 240px;
+  line-height: 0.8;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.accent-xl {
+  font-family: var(--font-accent);
+  font-size: 84px;
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.accent-l {
+  font-family: var(--font-accent);
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.subtitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.kicker {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.label {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+@font-face {
+  font-family: "Creato Display";
+  src: url("fonts/CreatoDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Creato Display";
+  src: url("fonts/CreatoDisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Creato Display";
+  src: url("fonts/CreatoDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Creato Display";
+  src: url("fonts/CreatoDisplay-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Creato Display";
+  src: url("fonts/CreatoDisplay-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Creato Display";
+  src: url("fonts/CreatoDisplay-RegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Creato Display";
+  src: url("fonts/CreatoDisplay-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
