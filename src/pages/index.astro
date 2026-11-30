@@ -285,7 +285,14 @@ html{scroll-padding-top:96px}
 @media (max-width:880px){.pj{padding:56px 20px}.pj-row{grid-template-columns:minmax(0,1fr);gap:16px}.pj-link{justify-self:start}}
 
 /* tech stack: headed column lists */
-.ts{padding:88px 56px;background:#fff;border-top:1px solid var(--line)}
+.ts{position:relative;isolation:isolate;overflow:hidden;padding:96px 56px;color:var(--brand-blush);background:radial-gradient(70% 90% at 90% 0%,rgba(255,79,109,.28) 0%,rgba(255,79,109,0) 60%),radial-gradient(80% 100% at 0% 100%,#5a1a3a 0%,rgba(90,26,58,0) 65%),linear-gradient(160deg,#2a0f1f 0%,#1a0812 100%)}
+.ts .cn-grain-fx{z-index:0}.ts .wrap{position:relative;z-index:1}
+.ts .cn-work-tagline,.ts .cn-work-title{color:var(--brand-blush)}
+.ts .cn-work-lede{color:rgba(255,246,248,.8)}
+.ts .ts-gt{color:var(--brand-blush);border-bottom-color:rgba(255,246,248,.5)}
+.ts .ts-gt small,.ts .ts-cat h3{color:#e6c2cf}
+.ts .ts-cat li{color:var(--brand-blush);border-bottom-color:rgba(255,246,248,.12)}
+.ts .ts-cat li::before{background:var(--brand-coral)}
 .ts-head{margin-bottom:36px}
 .ts-group{margin-top:40px}
 .ts-group:first-child{margin-top:0}
@@ -414,11 +421,11 @@ html{scroll-padding-top:96px}
     </div>
   </section>
 
-  <section class="ts" id="stack">
+  <section class="ts cn-grain" id="stack"><i class="cn-grain-fx"></i>
     <div class="wrap">
       <div class="ts-head">
         <div class="cn-work-tagline">Tech stack</div>
-        <h2 class="cn-work-title">Tools I've <span class="cn-accent cn-gk cn-gk-ink">worked with.</span></h2>
+        <h2 class="cn-work-title">Tools I've <span class="cn-accent cn-gk cn-gk-coral">worked with.</span></h2>
         <p class="cn-work-lede">Platforms and software I've used across my roles and projects to buy media, track results, automate workflows, and build and ship products.</p>
       </div>
       <div id="tsGroups"></div>
@@ -906,7 +913,7 @@ document.getElementById("xpAll").addEventListener("click", e => {
 });
 
 /* sticky nav: colour by ground underneath, highlight link for the section in view */
-const DARK = ".cn-hero, .cf-head, .cn-sitefooter, .pf-about";
+const DARK = ".cn-hero, .cf-head, .cn-sitefooter, .pf-about, .ts";
 function navState(){
   const nav = document.querySelector(".pf-nav");
   if (!nav) return;
