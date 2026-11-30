@@ -9,6 +9,12 @@ const bundleCss = fs.readFileSync("public/bundle.css","utf8");
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script is:inline>
+  /* Hold the hero artwork back until the display fonts are in, so the font swap can't shift it (CLS) */
+  (function(d){ var h=d.documentElement; h.classList.add('fl'); function done(){ h.classList.remove('fl'); }
+    try { Promise.all([d.fonts.load('500 1em "Creato Display"'), d.fonts.load('400 1em "Creato Display"'), d.fonts.load('italic 500 1em "Newsreader"')]).then(done, done); } catch(e){ done(); }
+    setTimeout(done, 2500); })(document);
+</script>
 <!-- Consent Mode v2 defaults: nothing that sets cookies runs until the visitor accepts -->
 <script is:inline>
   window.dataLayer = window.dataLayer || [];
@@ -277,6 +283,7 @@ html{scroll-padding-top:96px}
 .hb-copy .cn-hero-sub{margin-left:0;text-align:left}
 .hb-copy .cn-hero-ctas,.hb-copy .pf-proof,.hb-copy .cn-hero-assure{justify-content:flex-start!important}
 .hb-art{position:relative;height:min(560px,62vh);min-height:440px;align-self:end}
+.fl .hb-art{visibility:hidden}
 .hb-ring{position:absolute;left:50%;top:14%;height:64%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:16px solid var(--brand-plum);box-shadow:0 0 70px rgba(42,15,31,.35)}
 .hb-portrait{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%)}
 .hb-polaroid{right:2%;bottom:60px;width:26%;transform:rotate(4deg)}
