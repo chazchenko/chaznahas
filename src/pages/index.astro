@@ -32,7 +32,8 @@ const jsonLd = {
 >
 <script slot="head-start" is:inline define:vars={{ workIds }}>
   /* Case studies used to open at /#<id>. Send those old links to the case study's own page. */
-  if (workIds.indexOf(location.hash.slice(1)) > -1) location.replace("/work/" + location.hash.slice(1) + "/" + location.search);
+  function toWork(){ if (workIds.indexOf(location.hash.slice(1)) > -1) location.replace("/work/" + location.hash.slice(1) + "/" + location.search); }
+  toWork(); addEventListener("hashchange", toWork);
 </script>
 <link slot="head" rel="preload" as="image" href="/img/me/portrait-cutout-520.webp" imagesrcset="/img/me/portrait-cutout-400.webp 400w, /img/me/portrait-cutout-520.webp 520w, /img/me/portrait-cutout-660.webp 660w" imagesizes="(max-width: 720px) 370px, 520px" fetchpriority="high">
 
