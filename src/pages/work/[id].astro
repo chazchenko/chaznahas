@@ -36,8 +36,8 @@ const jsonLd = {
 };
 ---
 <Base
-  title={`${w.client}: ${headline} | Chaz Nahas`}
-  description={description}
+  title={w.seoTitle || `${w.client}: ${headline} | Chaz Nahas`}
+  description={w.seoDescription || description}
   path={path}
   ogTitle={`${w.client} case study: ${headline}`}
   ogDescription={w.summary}

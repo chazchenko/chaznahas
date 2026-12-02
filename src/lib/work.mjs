@@ -8,6 +8,8 @@
    ================================================================ */
 export const WORK = [
   { id:"bonte-filipidis", type:"hybrid",
+    seoTitle:"Real Estate Meta Ads Case Study: 196 Leads at €5.89",
+    seoDescription:"How rebuilding the ICP and Meta funnel for a Lisbon luxury real estate brand turned €1,154 of ad spend into 196 high-net-worth buyer leads at €5.89 each.",
     client:"Bonte Filipidis", cardName:"Real estate client in Portugal", sector:"Real estate", channels:["Meta ads","Lead gen"],
     cover:"/img/bonte-filipidis/cover.jpg", coverAlt:"Living room of a 3-bed apartment in Príncipe Real, Lisbon", coverTone:"#7a6a58",
     title:"Turning an audience of followers into", keyword:"property leads.",
@@ -48,6 +50,8 @@ export const WORK = [
       {kind:"wide", src:"/img/bonte-filipidis/adsets.png", title:"Ad sets", caption:"196 leads from €1,154 across cold prospecting, engager and visitor retargeting", url:"Meta Ads Manager · Ad sets"},
       {kind:"wide", src:"/img/bonte-filipidis/ads.png", title:"Creative split test", caption:"Príncipe Real 3-bed: 71 leads at €3.49, against 3 leads for Alcácer do Sal", url:"Meta Ads Manager · Ads"}] },
   { id:"dental-clinic-abroad", type:"hybrid",
+    seoTitle:"DentalClinicAbroad Case Study: 700+ Dental Tourism Leads",
+    seoDescription:"A quiz funnel, high-intent Google Ads and layered Meta campaigns took a new UK dental tourism brand from launch to 700+ patient leads and £352k clinic revenue.", related:"global-dental-collective",
     client:"DentalClinicAbroad", cardName:"Dental tourism consumer brand", sector:"Dental tourism", channels:["Google Ads","Meta ads"],
     cover:"/img/dca/cover.jpg", coverAlt:"DentalClinicAbroad landing page on a phone", coverTone:"#dff3f6",
     title:"Launching a dental tourism brand", keyword:"from zero.",
@@ -90,6 +94,8 @@ export const WORK = [
       {kind:"wide", src:"/img/dca/meta-creative-test.png", title:"Early creative test", caption:"Person-led and single-image creative beat the comparison table", url:"Meta Ads Manager · Ads"},
       {kind:"wide", src:"/img/dca/meta-retargeting.png", title:"Retargeting", caption:"9 website leads at £13.89", url:"Meta Ads Manager · Campaigns"}] },
   { id:"global-dental-collective", type:"hybrid",
+    seoTitle:"Dental Event Meta Ads Case Study: 3.44x ROAS",
+    seoDescription:"A rebuilt website and layered Meta prospecting and retargeting grew paid ticket sales for a dental industry event, returning 3.44x on ad spend.", related:"dental-clinic-abroad",
     client:"Global Dental Collective", cardName:"Dental industry event brand", sector:"Events", channels:["Meta ads","Website"],
     cover:"/img/gdc/cover.jpg", coverAlt:"The event website before and after the revamp, on mobile", coverTone:"#fff6f8",
     title:"Growing a dental industry event", keyword:"beyond organic.",
@@ -131,6 +137,8 @@ export const WORK = [
       {kind:"wide", src:"/img/gdc/adsets.png", title:"Ad sets", caption:"25 purchases and £2,518 in ticket sales at a 3.44x ROAS", url:"Meta Ads Manager · Ad sets"},
       {kind:"wide", src:"/img/gdc/ads.png", title:"Creative test", caption:"FOMO posters at 6.21x and 5.02x ROAS, against 2.17x for video", url:"Meta Ads Manager · Ads"}] },
   { id:"investors-club", type:"case",
+    seoTitle:"Investors Club Case Study: 621% ROAS on Google Ads",
+    seoDescription:"Sell-side, buy-side and competitor Google Search campaigns turned $5,221 of ad spend into $32.5K in success fees for an online business marketplace.",
     client:"Investors Club", cardName:"Online business marketplace", sector:"Marketplace", channels:["Google Ads"],
     coverArt:"ic",
     title:"Out-competing bigger marketplaces on a", keyword:"fraction of the budget.",
@@ -162,6 +170,8 @@ export const WORK = [
     gallery:[
       {kind:"wide", src:"/img/ic/google-ads.png", title:"Google Ads campaigns", caption:"Sell-side, buyer and competitor campaigns: $5,221 spend and 1,173 conversions", url:"Google Ads · Campaigns"}] },
   { id:"traininpink", type:"hybrid",
+    seoTitle:"Traininpink Case Study: 3.1:1 LTV to CAC, Going Global",
+    seoDescription:"How a paid, email and funnel programme took an Italian Pilates app international, acquiring subscribers at a 3.1:1 LTV to CAC across Meta, Google and Apple.",
     client:"Traininpink", cardName:"Wellness subscription app", sector:"Health & wellness", channels:["Meta ads","Google & Apple"],
     cover:"/img/tip/cover.jpg", coverAlt:"Pilates instructor on a tan background, from the app's homepage", coverTone:"#aa8867",
     title:"Taking a founder-led fitness app", keyword:"beyond Italy.",
@@ -207,10 +217,12 @@ export const WORK = [
       {kind:"mobile", src:"/img/tip/ad-retargeting.jpg", title:"Retargeting", caption:"50% off the annual plan for warm audiences"},
       {kind:"wide", src:"/img/tip/email.jpg", title:"Email", caption:"Launch email for The Summer Reset challenge", url:"Klaviyo · Campaign"}] },
   { id:"sunswap", type:"hybrid",
+    seoTitle:"Sunswap Case Study: £10.1M B2B Cleantech Pipeline",
+    seoDescription:"How positioning, ABM, LinkedIn demand gen and AI-researched outbound contributed £10.1M in pipeline for a zero-emission transport refrigeration maker.",
     client:"Sunswap", cardName:"B2B cleantech manufacturer", sector:"B2B cleantech", channels:["ABM","LinkedIn"],
     cover:"/img/sunswap/cover.jpg", coverAlt:"Hero image from the redesigned website: a truck with a solar-powered refrigeration unit", coverTone:"#3b4a33",
     title:"Building the B2B growth engine behind a", keyword:"cleantech scale-up.",
-    summary:"A British maker of zero-emission transport refrigeration needed to win cautious fleet operators and expand abroad. There was no single growth lever. As marketing strategy lead, I built a system of positioning, ABM, LinkedIn demand gen, conversion and AI-researched outbound that contributed to £10.1M in pipeline.",
+    summary:"A British maker of zero-emission transport refrigeration needed to win cautious fleet operators and expand abroad. There was no single growth lever, so positioning, ABM, LinkedIn demand gen, conversion and AI-researched outbound were built as one system, contributing to £10.1M in pipeline.",
     metric:{value:"£10.1M", label:"Pipeline contributed by marketing"},
     meta:{Role:"Marketing strategy lead (consultant)", Channels:"ABM events, LinkedIn, SEO, outbound", Markets:"UK → Europe, LATAM & Australia", Model:"B2B hardware, enterprise fleets"},
     results:[
@@ -342,12 +354,13 @@ function shot(g){
 
 export function viewHtml(w){
   const i = items.indexOf(w), next = items[(i+1) % items.length];
+  const rel = w.related && w.related !== next.id ? items.find(x => x.id === w.related) : null;
   const tags = [TYPES[w.type], ...(w.channels||[]), w.sector].filter(Boolean);
   const isCase = w.type !== "portfolio";
   const steps = w.solution?.steps ? `<ol class="cf-steps">${w.solution.steps.map(s=>`<li><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></li>`).join("")}</ol>` : "";
   const funnel = w.funnel ? `<div class="cf-funnel${w.funnel.length===6?" six":""}">${w.funnel.map(f=>`<div class="cf-stage"><small>${esc(f.s)}</small><strong>${esc(f.t)}</strong><p>${esc(f.d)}</p>${f.n?`<span class="num">${esc(f.n)}</span>`:""}</div>`).join("")}</div>` : "";
   const gal = (w.gallery||[]).length ? `<section class="cf-band${isCase?" white":""}"><div class="wrap">
-      <div class="cf-gal-head"><h2>${w.type==="portfolio"?"The":"Inside the"} <span class="cn-accent cn-gk cn-gk-ink">build.</span></h2>${w.gallery.length>1?`<div class="cf-gal-nav"><button type="button" data-dir="-1" aria-label="Previous screenshot" width="720" height="360" loading="lazy" decoding="async">←</button><button type="button" data-dir="1" aria-label="Next screenshot">→</button></div>`:""}</div>
+      <div class="cf-gal-head"><h2>${w.type==="portfolio"?"The":"Inside the"} ${esc(w.client)} <span class="cn-accent cn-gk cn-gk-ink">build.</span></h2>${w.gallery.length>1?`<div class="cf-gal-nav"><button type="button" data-dir="-1" aria-label="Previous screenshot" width="720" height="360" loading="lazy" decoding="async">←</button><button type="button" data-dir="1" aria-label="Next screenshot">→</button></div>`:""}</div>
       <div class="cf-gallery" tabindex="0" aria-label="Screenshots">${w.gallery.map(shot).join("")}</div>
       ${w.liveUrl?`<p style="margin:8px 0 0"><a class="cn-btn cn-btn-outline" href="${esc(w.liveUrl)}" target="_blank" rel="noopener">Visit the live page →</a></p>`:""}</div></section>` : "";
 
@@ -356,8 +369,7 @@ export function viewHtml(w){
     <div class="wrap cf-head-inner"${isCase && w.results?' style="padding-bottom:168px"':""}>
       <a class="cf-back" href="/#work">← All work</a>
       <div class="cf-tags">${tags.map(t=>`<span class="cn-tag cn-tag-blush">${esc(t)}</span>`).join("")}</div>
-      <p class="cf-client">${esc(w.client)}</p>
-      <h1 class="cf-title">${esc(w.title)}${w.keyword?` <span class="cn-accent cn-gk cn-gk-coral">${esc(w.keyword)}</span>`:""}</h1>
+      <h1 class="cf-title cf-title-client"><span class="cf-client">${esc(w.client)} ${isCase?"case study":"project"}</span> ${esc(w.title)}${w.keyword?` <span class="cn-accent cn-gk cn-gk-coral">${esc(w.keyword)}</span>`:""}</h1>
       <p class="cf-summary">${esc(w.summary)}</p>
       ${w.meta?`<dl class="cf-meta">${Object.entries(w.meta).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
     </div>
@@ -371,5 +383,5 @@ export function viewHtml(w){
       ${w.quote?`<div class="cf-section"><div></div><blockquote class="cf-quote">“${esc(w.quote.text)}”<cite>${esc(w.quote.by)}</cite></blockquote></div>`:""}
     </div></section>` : (w.brief ? `<section class="cf-band"><div class="wrap">${section("Brief", w.brief)}</div></section>` : "")}
   ${gal}
-  ${items.length>1?`<section class="cf-band"><div class="wrap cf-next"><a class="np" href="/work/${esc(next.id)}/"><small>Next project</small><strong>${esc(next.client)} →</strong></a><a class="cn-btn cn-btn-outline" href="/#work">All work</a></div></section>`:""}`;
+  ${items.length>1?`<section class="cf-band"><div class="wrap cf-next">${rel?`<a class="np" href="/work/${esc(rel.id)}/"><small>Related case study</small><strong>${esc(rel.client)} →</strong></a>`:""}<a class="np" href="/work/${esc(next.id)}/"><small>Next project</small><strong>${esc(next.client)} →</strong></a><a class="cn-btn cn-btn-outline" href="/#work">All work</a></div></section>`:""}`;
 }
