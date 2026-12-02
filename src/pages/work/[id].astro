@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import { items, viewHtml } from "../../lib/work.mjs";
+
+export function getStaticPaths() {
+  return items.map(w => ({ params: { id: w.id }, props: { w } }));
+}
+
+const { w } = Astro.props;
+const SITE = "https://www.chaznahas.com";
+const path = `/work/${w.id}/`;
+const headline = `${w.title} ${w.keyword || ""}`.trim().replace(/\.$/, "");
+
+/* Meta description: as many whole sentences of the summary as fit in 160 characters */
+let description = "";
+for (const s of w.summary.match(/[^.!?]+[.!?]+/g) || [w.summary]) {
+  if ((description + s).trim().length > 160) break;
+  description = (description + s).trim();
+}
+if (!description) description = w.summary.slice(0, 157).replace(/\s+\S*$/, "") + "…";
+
+const image = w.cover || "/img/me/og-image.jpg";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", "@id": SITE + path + "#article", "headline": headline, "description": w.summary,
+      "image": SITE + image, "url": SITE + path, "mainEntityOfPage": SITE + path,
+      "author": { "@id": SITE + "/#person" }, "publisher": { "@id": SITE + "/#person" },
+      "about": w.client, "keywords": [w.sector, ...(w.channels || [])].filter(Boolean).join(", "),
+      "isPartOf": { "@id": SITE + "/#website" } },
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Chaz Nahas", "item": SITE + "/" },
+      { "@type": "ListItem", "position": 2, "name": `${w.client} case study`, "item": SITE + path } ] },
+    { "@type": "Person", "@id": SITE + "/#person", "name": "Chaz Nahas", "url": SITE + "/" }
+  ]
+};
+---
+<Base
+  title={`${w.client}: ${headline} | Chaz Nahas`}
+  description={description}
+  path={path}
+  ogTitle={`${w.client} case study: ${headline}`}
+  ogDescription={w.summary}
+  ogImage={image}
+  ogImageWidth={w.cover ? null : 1200}
+  ogImageHeight={w.cover ? null : 630}
+  ogType="article"
+  jsonLd={jsonLd}
+  page="work"
+>
+<div id="view" set:html={viewHtml(w)}></div>
+</Base>
